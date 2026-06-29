@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIAP-DOK v3.1 Premium Cloud - Kantor Pertanahan Pasuruan</title>
+    <!-- Tailwind CSS for modern fluid responsive utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tabler Icons Webfont -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(0, 0, 0, 0.08)',
+                        'premium-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.12)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --primary: #0b2545;
+            --primary-light: #134074;
+            --accent: #d4af37; /* BPN Gold */
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --info: #3b82f6;
+            --radius: 16px;
+        }
+
+        .dark {
+            --bg: #0b0f19;
+            --surface: #131c2e;
+            --border: #222f47;
+            --border-hover: #2d3e5d;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-light: #64748b;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --danger: #f87171;
+            --warning: #fbbf24;
+            --success: #34d399;
+            --info: #60a5fa;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .premium-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--premium);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-card:hover {
+            box-shadow: var(--premium-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-light);
+            border-radius: 99px;
+            opacity: 0.5;
+        }
+        
+        .watermark-bg {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" opacity="0.015"><circle cx="250" cy="250" r="200" fill="none" stroke="%230b2545" stroke-width="6"/><path d="M250 50 L250 450 M50 250 L450 250" stroke="%230b2545" stroke-width="3"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 500px;
+        }
+
+        .tab-btn {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .tab-btn.active::after {
+            width: 80%;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; }
+            .premium-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col watermark-bg text-sm transition-colors duration-300">
+
+    <!-- TOPBAR / HEADER -->
+    <header class="no-print sticky top-0 z-40 bg-[var(--surface)] border-b border-[var(--border)] px-4 md:px-8 py-3 flex items-center justify-between shadow-sm backdrop-blur-md bg-opacity-90 transition-colors duration-300">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-tr from-slate-950 to-indigo-900 rounded-xl flex items-center justify-center shadow-lg border border-slate-700/50">
+                <i class="ti ti-folders text-xl text-amber-400 animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="font-black text-sm md:text-base tracking-wide flex items-center gap-1">
+                    <span class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">SIAP-DOK</span>
+                    <span class="text-[9px] bg-amber-500/10 text-amber-500 border border-amber-500/30 font-extrabold px-1.5 py-0.5 rounded-md">v3.1 Cloud</span>
+                </h1>
+                <p class="text-[9px] text-[var(--text-muted)] font-extrabold uppercase tracking-widest">ATR / BPN KAB. PASURUAN</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button onclick="toggleDarkMode()" class="p-2 rounded-xl border border-[var(--border)] hover:bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)] transition" title="Ganti Tema">
+                <i id="theme-icon" class="ti ti-moon text-lg"></i>
+            </button>
+
+            <!-- Network DB Mode Status -->
+            <div id="db-network-badge" class="hidden lg:flex items-center gap-2 bg-slate-500/10 text-[var(--text-muted)] border border-[var(--border)] text-xs font-semibold px-3 py-1.5 rounded-xl">
+                <span id="db-network-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                <span id="db-network-text">Menghubungkan...</span>
+            </div>
+            
+            <div class="flex items-center gap-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-xl px-2.5 py-1.5">
+                <label for="simulation-date" class="text-[9px] font-extrabold text-[var(--text-light)] uppercase">Simulasi Tgl:</label>
+                <input type="date" id="simulation-date" onchange="recalculateAndRender()" class="text-xs font-bold bg-transparent border-none text-[var(--text)] focus:ring-0 p-0 cursor-pointer outline-none">
+            </div>
+            
+            <div id="save-indicator" class="text-xs text-emerald-500 flex items-center gap-1 opacity-0 transition-opacity duration-300">
+                <i class="ti ti-cloud-check text-lg animate-bounce"></i>
+                <span class="font-extrabold text-[9px] uppercase tracking-wider">Sinkronisasi Cloud</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APPLICATION CONTAINER -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT PANEL: Stats & Input Forms -->
+        <section class="lg:col-span-4 flex flex-col gap-5 no-print">
+            <div>
+                <p class="text-[10px] font-extrabold text-[var(--text-muted)] uppercase tracking-widest mb-2 flex items-center justify-between">
+                    <span>STATUS DASHBOARD</span>
+                    <span class="text-[9px] text-amber-500 font-semibold normal-case flex items-center gap-1">
+                        <i class="ti ti-info-circle"></i> Klik kartu untuk filter
+                    </span>
+                </p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="applyStatFilter('Semua Status')" class="cursor-pointer premium-card p-4 text-center hover:scale-105 active:scale-95 transition">
+                        <span class="text-[9px] font-extrabold text-[var(--text-muted)] uppercase tracking-wider">Total Pinjam</span>
+                        <h3 class="text-2xl font-black text-[var(--text)] mt-1" id="stat-total">0</h3>
+                    </div>
+                    <div onclick="applyStatFilter('DIPINJAM')" class="cursor-pointer premium-card p-4 text-center hover:scale-105 active:scale-95 transition border-l-4 border-l-blue-500">
+                        <span class="text-[9px] font-extrabold text-blue-500 uppercase tracking-wider">Aktif</span>
+                        <h3 class="text-2xl font-black text-blue-500 mt-1" id="stat-dipinjam">0</h3>
+                    </div>
+                    <div onclick="applyStatFilter('AKAN JATUH TEMPO')" class="cursor-pointer premium-card p-4 text-center hover:scale-105 active:scale-95 transition border-l-4 border-l-amber-500">
+                        <span class="text-[9px] font-extrabold text-amber-500 uppercase tracking-wider">Batas Tempo</span>
+                        <h3 class="text-2xl font-black text-amber-500 mt-1" id="stat-warning">0</h3>
+                    </div>
+                    <div onclick="applyStatFilter('TERLAMBAT')" class="cursor-pointer premium-card p-4 text-center hover:scale-105 active:scale-95 transition border-l-4 border-l-rose-500">
+                        <span class="text-[9px] font-extrabold text-rose-500 uppercase tracking-wider">Terlambat</span>
+                        <h3 class="text-2xl font-black text-rose-500 mt-1" id="stat-late">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRANSACTION FORM CARD -->
+            <div class="premium-card overflow-hidden flex flex-col">
+                <div class="bg-gradient-to-r from-slate-900 to-indigo-950 p-4 text-white flex items-center justify-between">
+                    <h3 class="font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="ti ti-file-plus text-amber-400 text-base"></i>
+                        <span id="form-title-text">Formulir Peminjaman Baru</span>
+                    </h3>
+                    <button type="button" onclick="resetForm()" class="text-[10px] text-slate-300 hover:text-white transition uppercase font-bold flex items-center gap-1 bg-white/10 px-2 py-1 rounded">
+                        <i class="ti ti-refresh"></i> Reset
+                    </button>
+                </div>
+                
+                <form id="loan-form" onsubmit="handleFormSubmit(event)" class="p-5 flex flex-col gap-3.5">
+                    <input type="hidden" id="edit-index" value="" />
+                    
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Nomor Hak / Berkas</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="form-nomor-hak" placeholder="Contoh: 00020" required class="flex-1 bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-extrabold font-mono transition" />
+                            <button type="button" onclick="autoGenerateNoHak()" class="bg-gradient-to-r from-slate-900 to-indigo-950 hover:from-amber-500 hover:to-amber-600 text-white font-extrabold text-[10px] px-3.5 rounded-xl flex items-center gap-1 shadow transition">
+                                <i class="ti ti-wand"></i>
+                                <span>OTOMATIS</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Jenis Dokumen</label>
+                        <select id="form-jenis" required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-bold transition">
+                            <option value="" disabled selected>Pilih Jenis Dokumen</option>
+                            <option value="WARKAH">WARKAH</option>
+                            <option value="GAMBAR UKUR">GAMBAR UKUR</option>
+                            <option value="SERTIPIKAT">SERTIPIKAT</option>
+                            <option value="SURAT UKUR">SURAT UKUR</option>
+                            <option value="BUKU TANAH">BUKU TANAH</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Kecamatan</label>
+                            <select id="form-kecamatan" onchange="populateDesaDropdown()" required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-2 py-2 text-[11px] focus:outline-none focus:ring-2 focus:ring-amber-500 font-semibold transition">
+                                <option value="" disabled selected>Kecamatan</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Desa / Kelurahan</label>
+                            <select id="form-desa" required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-2 py-2 text-[11px] focus:outline-none focus:ring-2 focus:ring-amber-500 font-semibold transition">
+                                <option value="" disabled selected>Pilih Desa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Peminjam / Pegawai</label>
+                            <input type="text" id="form-peminjam" placeholder="Nama Lengkap" required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-bold transition" />
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">No. WhatsApp</label>
+                            <input type="text" id="form-wa" placeholder="Contoh: 0812..." required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono transition" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Tgl Pinjam</label>
+                            <input type="date" id="form-tgl-pinjam" required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition" />
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Tgl Kembali</label>
+                            <input type="date" id="form-tgl-kembali" required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition" />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Keperluan</label>
+                        <input type="text" id="form-keperluan" placeholder="Misal: Sertifikasi Lahan, Pengecekan Berkas" required class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition" />
+                    </div>
+
+                    <button type="submit" class="w-full mt-2 bg-gradient-to-r from-slate-900 to-indigo-950 hover:from-amber-500 hover:to-amber-600 text-white font-black text-xs py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="ti ti-device-floppy text-base"></i>
+                        <span id="submit-btn-text">Simpan Transaksi</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: Tab Navigation & Lists -->
+        <section class="lg:col-span-8 flex flex-col gap-5">
+            <div class="no-print bg-[var(--surface)] border border-[var(--border)] p-1.5 rounded-2xl shadow-sm flex items-center gap-1 flex-wrap overflow-x-auto transition-colors duration-300">
+                <button onclick="switchTab('peminjaman')" id="tab-btn-peminjaman" class="tab-btn active flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl transition text-[var(--text)]">
+                    <i class="ti ti-list text-base"></i>
+                    <span>Daftar Transaksi</span>
+                </button>
+                <button onclick="switchTab('database')" id="tab-btn-database" class="tab-btn flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl transition text-[var(--text-muted)] hover:text-[var(--text)]">
+                    <i class="ti ti-map-2 text-base"></i>
+                    <span>Database Kecamatan</span>
+                </button>
+                <button onclick="switchTab('whatsapp')" id="tab-btn-whatsapp" class="tab-btn flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl transition text-[var(--text-muted)] hover:text-[var(--text)]">
+                    <i class="ti ti-brand-whatsapp text-base"></i>
+                    <span>Template WhatsApp</span>
+                </button>
+                <button onclick="switchTab('laporan')" id="tab-btn-laporan" class="tab-btn flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl transition text-[var(--text-muted)] hover:text-[var(--text)]">
+                    <i class="ti ti-chart-donut-4 text-base"></i>
+                    <span>Hotspot Laporan</span>
+                </button>
+                <button onclick="switchTab('backup')" id="tab-btn-backup" class="tab-btn flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl transition text-[var(--text-muted)] hover:text-[var(--text)]">
+                    <i class="ti ti-database text-base"></i>
+                    <span>Ekspor & Impor</span>
+                </button>
+            </div>
+
+            <!-- TAB CONTENT: DAFTAR TRANSAKSI -->
+            <div id="tab-pane-peminjaman" class="tab-pane flex flex-col gap-4">
+                <div class="no-print premium-card p-4 flex flex-col gap-4 transition-colors duration-300">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="ti ti-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-light)] text-lg"></i>
+                            <input type="search" id="filter-search" oninput="recalculateAndRender()" placeholder="Cari peminjam, nomor hak, atau keperluan..." class="w-full bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-semibold" />
+                        </div>
+                        
+                        <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                            <select id="filter-kecamatan" onchange="recalculateAndRender()" class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none">
+                                <option value="Semua Kecamatan">Semua Kecamatan</option>
+                            </select>
+                            <select id="filter-status" onchange="recalculateAndRender()" class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none">
+                                <option value="Semua Status">Semua Status</option>
+                                <option value="DIPINJAM">AKTIF</option>
+                                <option value="AKAN JATUH TEMPO">BATAS TEMPO</option>
+                                <option value="TERLAMBAT">TERLAMBAT</option>
+                                <option value="KEMBALI">DIKEMBALIKAN</option>
+                            </select>
+                            <button onclick="window.print()" class="bg-gradient-to-r from-amber-500 to-amber-600 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1 shadow-md hover:opacity-90">
+                                <i class="ti ti-printer"></i>
+                                <span>Cetak</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-[var(--border)] pt-3">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[var(--text-muted)] mr-2">Pilih Cepat:</span>
+                        <button onclick="applyPillFilter('Semua Tipe')" id="pill-all" class="pill-btn px-3 py-1 text-[11px] font-extrabold rounded-lg bg-amber-500/15 text-amber-500 border border-amber-500/30">Semua</button>
+                        <button onclick="applyPillFilter('WARKAH')" class="pill-btn px-3 py-1 text-[11px] font-bold rounded-lg bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-slate-400">Warkah</button>
+                        <button onclick="applyPillFilter('SERTIPIKAT')" class="pill-btn px-3 py-1 text-[11px] font-bold rounded-lg bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-slate-400">Sertipikat</button>
+                        <button onclick="applyPillFilter('BUKU TANAH')" class="pill-btn px-3 py-1 text-[11px] font-bold rounded-lg bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-slate-400">Buku Tanah</button>
+                        <button onclick="applyPillFilter('SURAT UKUR')" class="pill-btn px-3 py-1 text-[11px] font-bold rounded-lg bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-slate-400">Surat Ukur</button>
+                        <button onclick="applyPillFilter('GAMBAR UKUR')" class="pill-btn px-3 py-1 text-[11px] font-bold rounded-lg bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-slate-400">Gambar Ukur</button>
+                    </div>
+                </div>
+
+                <div class="hidden print:block text-center border-b pb-4 mb-4">
+                    <h2 class="text-xl font-bold uppercase">DAFTAR PEMINJAMAN DOKUMEN ARSIP</h2>
+                    <h3 class="text-sm font-semibold text-slate-500">KEMENTERIAN AGRARIA DAN TATA RUANG / BADAN PERTANAHAN NASIONAL</h3>
+                    <p class="text-xs">Kantor Pertanahan Kabupaten Pasuruan - Jawa Timur</p>
+                </div>
+
+                <div id="peminjaman-list-container" class="flex flex-col gap-3">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: DATABASE KECAMATAN -->
+            <div id="tab-pane-database" class="tab-pane hidden premium-card p-6 transition-colors duration-300 flex flex-col gap-5">
+                <div>
+                    <h3 class="text-lg font-black text-[var(--text)]">Database Sebaran Kabupaten Pasuruan</h3>
+                    <p class="text-xs text-[var(--text-muted)] mt-1">Total sebaran 24 Kecamatan & 365+ Desa/Kelurahan yang diakomodasi secara resmi di sistem SIAP-DOK.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-[10px] font-bold text-[var(--text-muted)] uppercase">Pilih Kecamatan untuk Melihat Desa</label>
+                        <select id="db-kecamatan-select" onchange="viewDbDesaList()" class="bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-extrabold">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="bg-[var(--bg)] border border-[var(--border)] p-4 rounded-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2.5 flex items-center justify-between">
+                            <span>Daftar Desa Terdaftar</span>
+                            <span id="db-desa-count" class="text-xs bg-amber-500/20 text-amber-500 border border-amber-500/30 font-extrabold px-2.5 py-0.5 rounded-full">0</span>
+                        </h4>
+                        <div id="db-desa-list" class="max-h-60 overflow-y-auto grid grid-cols-2 gap-2 text-xs text-[var(--text)] font-semibold p-1">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: WHATSAPP TEMPLATES -->
+            <div id="tab-pane-whatsapp" class="tab-pane hidden premium-card p-6 transition-colors duration-300 flex flex-col gap-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-md">
+                        <i class="ti ti-brand-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-[var(--text)]">Template Notifikasi Pengingat</h3>
+                        <p class="text-xs text-[var(--text-muted)]">Kustomisasi isi pesan WhatsApp otomatis untuk pegawai maupun pemohon.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2 bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)]">
+                    <label class="text-xs font-bold text-[var(--text-muted)] uppercase mb-1.5">Isi Pesan Notifikasi</label>
+                    <textarea id="wa-template-box" rows="5" class="w-full p-4 bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono leading-relaxed transition"></textarea>
+                    
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button onclick="insertWaPlaceholder('[PEMINJAM]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Nama Peminjam</button>
+                        <button onclick="insertWaPlaceholder('[JENIS]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Jenis Dokumen</button>
+                        <button onclick="insertWaPlaceholder('[NOHAK]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Nomor Hak</button>
+                        <button onclick="insertWaPlaceholder('[DESA]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Desa</button>
+                        <button onclick="insertWaPlaceholder('[KECAMATAN]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Kecamatan</button>
+                        <button onclick="insertWaPlaceholder('[TGL_PINJAM]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Tgl Pinjam</button>
+                        <button onclick="insertWaPlaceholder('[TGL_KEMBALI]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Batas Tempo</button>
+                        <button onclick="insertWaPlaceholder('[STATUS]')" class="text-[10px] bg-slate-200 dark:bg-slate-700 text-[var(--text)] font-extrabold px-2 py-1 rounded">Status</button>
+                    </div>
+
+                    <div class="flex justify-end mt-4">
+                        <button onclick="saveWATemplate()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5">
+                            <i class="ti ti-circle-check"></i>
+                            <span>Simpan Template</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: REPORT ANALYSIS -->
+            <div id="tab-pane-laporan" class="tab-pane hidden premium-card p-6 transition-colors duration-300 flex flex-col gap-6">
+                <div>
+                    <h3 class="text-lg font-black text-[var(--text)]">Sebaran Data Dokumen Terpinjam</h3>
+                    <p class="text-xs text-[var(--text-muted)]">Analisis visual sebaran berdasarkan jenis berkas dan kecamatan hotspot tertinggi.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-[var(--border)] rounded-2xl p-5 bg-[var(--bg)]">
+                        <h4 class="text-xs font-extrabold text-[var(--text-muted)] uppercase mb-3.5 tracking-wider">Berdasarkan Tipe Dokumen</h4>
+                        <div class="flex flex-col gap-4" id="report-by-jenis-container">
+                            <!-- Loaded Dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div class="border border-[var(--border)] rounded-2xl p-5 bg-[var(--bg)]">
+                        <h4 class="text-xs font-extrabold text-[var(--text-muted)] uppercase mb-3.5 tracking-wider">Sebaran Top Kecamatan</h4>
+                        <div class="flex flex-col gap-4" id="report-by-kecamatan-container">
+                            <!-- Loaded Dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: BACKUP & RESTORE -->
+            <div id="tab-pane-backup" class="tab-pane hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="premium-card p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-500/10 text-blue-500 rounded-2xl flex items-center justify-center text-2xl mb-3.5">
+                            <i class="ti ti-database-export"></i>
+                        </div>
+                        <h3 class="font-extrabold text-[var(--text)] text-base">Ekspor / Cadangkan Database</h3>
+                        <p class="text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                            Ekspor seluruh database lokal SIAP-DOK ke file Excel CSV atau format JSON terenkripsi untuk backup eksternal berkala.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-2 mt-4">
+                        <button onclick="exportCSV()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i class="ti ti-file-spreadsheet text-base"></i>
+                            <span>Ekspor Excel (.CSV)</span>
+                        </button>
+                        <button onclick="exportJSON()" class="w-full py-3 bg-slate-900 text-white dark:bg-slate-200 dark:text-slate-900 hover:opacity-90 font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i class="ti ti-code text-base"></i>
+                            <span>Ekspor Backup (.JSON)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="premium-card p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-500 rounded-2xl flex items-center justify-center text-2xl mb-3.5">
+                            <i class="ti ti-database-import"></i>
+                        </div>
+                        <h3 class="font-extrabold text-[var(--text)] text-base">Pulihkan / Unggah Database</h3>
+                        <p class="text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                            Pulihkan data cadangan Anda menggunakan file ekstensi .JSON yang sudah diekspor sebelumnya dari sistem.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-2 mt-4">
+                        <input type="file" id="import-file-selector" accept=".json" onchange="importJSON(event)" class="hidden" />
+                        <button onclick="document.getElementById('import-file-selector').click()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i class="ti ti-upload text-base"></i>
+                            <span>Pilih File Backup JSON</span>
+                        </button>
+                        <button onclick="populateDummyData()" class="w-full py-3 bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] hover:bg-[var(--border)] font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="ti ti-refresh text-base"></i>
+                            <span>Gunakan Data Demo BPN</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 premium-card p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-rose-500/10 text-rose-500 rounded-xl flex items-center justify-center text-xl">
+                            <i class="ti ti-trash"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[var(--text)] text-sm">Hapus Seluruh Database Lokal</h4>
+                            <p class="text-xs text-[var(--text-muted)] mt-0.5">Mengosongkan semua transaksi peminjaman di browser Anda (Tindakan permanen).</p>
+                        </div>
+                    </div>
+                    <button onclick="clearDatabase()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-6 py-3 rounded-xl shadow transition">Hapus Permanen</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CUSTOM DIALOG BOX -->
+    <div id="modal-container" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center hidden">
+        <div class="bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl transition-transform transform scale-95 duration-200">
+            <div id="modal-header-icon" class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-500 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="ti ti-help-circle"></i>
+            </div>
+            <h4 id="modal-title" class="text-center font-black text-base">Konfirmasi Sistem</h4>
+            <p id="modal-desc" class="text-center text-xs text-[var(--text-muted)] mt-2 leading-relaxed">Apakah Anda yakin dengan keputusan ini?</p>
+            <div class="flex gap-2.5 mt-6 justify-center" id="modal-actions">
+                <!-- Action Buttons Loaded Dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-wrapper" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- FIREBASE SERVICES CORE SYSTEM -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Real-Time System Configuration (Using Global Canvas Config OR Dummy Config)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'siap-dok-pasuruan-v31';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "DUMMY_KEY_STANDALONE",
+            authDomain: "dummy.firebaseapp.com",
+            projectId: "dummy-project",
+            storageBucket: "dummy.appspot.com",
+            messagingSenderId: "12345",
+            appId: "1:12345:web:12345"
+        };
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, db, auth;
+        let isCloudActive = false;
+
+        // Initialize Firebase & Connect Firestore
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            
+            // Execute Authentication securely before calling Queries
+            if (firebaseConfig.apiKey !== "DUMMY_KEY_STANDALONE") {
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                isCloudActive = true;
+            }
+        } catch (e) {
+            console.warn("Sistem Cloud tidak terkonfigurasi. Berjalan dalam Mode Offline.");
+        }
+
+        // Global variables referenced by original functions
+        window.peminjamanList = [];
+        window.waTemplateText = '';
+
+        // Shared Document Ref Path (Strict Rule 1)
+        const mainDocRef = isCloudActive ? doc(db, 'artifacts', appId, 'public', 'data', 'registry', 'main') : null;
+
+        window.commitDatabaseSync = async function() {
+            const saveInd = document.getElementById('save-indicator');
+            saveInd.classList.add('opacity-100');
+
+            if (isCloudActive && mainDocRef) {
+                try {
+                    const waTemplate = document.getElementById('wa-template-box').value;
+                    await setDoc(mainDocRef, {
+                        loans: window.peminjamanList,
+                        wa_template: waTemplate
+                    }, { merge: true });
+                } catch (e) {
+                    console.error("Gagal menyinkronkan data ke Cloud Firestore:", e);
+                    pushToast("Koneksi gagal, menyimpan secara lokal", "warning");
+                    // Local fallback
+                    localStorage.setItem('siapdok_v31_database', JSON.stringify(window.peminjamanList));
+                    localStorage.setItem('siapdok_wa_template', document.getElementById('wa-template-box').value);
+                }
+            } else {
+                // Save locally only (Offline Mode)
+                localStorage.setItem('siapdok_v31_database', JSON.stringify(window.peminjamanList));
+                localStorage.setItem('siapdok_wa_template', document.getElementById('wa-template-box').value);
+            }
+
+            setTimeout(() => {
+                saveInd.classList.remove('opacity-100');
+            }, 1000);
+        };
+
+        // On load, subscribe to cloud updates dynamically
+        if (isCloudActive && mainDocRef) {
+            const badge = document.getElementById('db-network-badge');
+            const dot = document.getElementById('db-network-dot');
+            const bText = document.getElementById('db-network-text');
+
+            onSnapshot(mainDocRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    window.peminjamanList = data.loans || [];
+                    const defaultTpl = 'Yth. Bapak/Ibu [PEMINJAM], kami menginformasikan dokumen [JENIS] No. Hak [NOHAK] ([DESA], Kec. [KECAMATAN]) yang dipinjam pada tgl [TGL_PINJAM] harus dikembalikan sebelum [TGL_KEMBALI]. Status: [STATUS]. Mohon kesediaannya untuk segera mengembalikan dokumen dimaksud kepada Petugas Arsip/Warkah apabila sudah tidak digunakan. Atas perhatian dan kerja samanya, kami ucapkan terima kasih.';
+                    document.getElementById('wa-template-box').value = data.wa_template || defaultTpl;
+                } else {
+                    // Seed initial data to cloud if empty
+                    window.peminjamanList = [...window.DUMMY_SEED];
+                    window.commitDatabaseSync();
+                }
+                
+                // Show online status badge
+                badge.classList.remove('hidden');
+                badge.className = "lg:flex items-center gap-2 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 text-xs font-semibold px-3 py-1.5 rounded-xl";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping";
+                bText.innerText = "Real-Time Cloud Aktif";
+
+                recalculateAndRender();
+            }, (err) => {
+                console.error("Gagal berlangganan data Cloud:", err);
+                fallbackToLocal();
+            });
+        } else {
+            fallbackToLocal();
+        }
+
+        function fallbackToLocal() {
+            const badge = document.getElementById('db-network-badge');
+            const dot = document.getElementById('db-network-dot');
+            const bText = document.getElementById('db-network-text');
+            
+            badge.classList.remove('hidden');
+            badge.className = "lg:flex items-center gap-2 bg-amber-500/10 text-amber-500 border border-amber-500/20 text-xs font-semibold px-3 py-1.5 rounded-xl";
+            dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+            bText.innerText = "Mode Demo Offline (Browser)";
+
+            const stored = localStorage.getItem('siapdok_v31_database');
+            if (stored) {
+                window.peminjamanList = JSON.parse(stored);
+            } else {
+                window.peminjamanList = [...window.DUMMY_SEED];
+                localStorage.setItem('siapdok_v31_database', JSON.stringify(window.peminjamanList));
+            }
+
+            if (!localStorage.getItem('siapdok_wa_template')) {
+                const defaultTpl = 'Yth. Bapak/Ibu [PEMINJAM], kami menginformasikan dokumen [JENIS] No. Hak [NOHAK] ([DESA], Kec. [KECAMATAN]) yang dipinjam pada tgl [TGL_PINJAM] harus dikembalikan sebelum [TGL_KEMBALI]. Status: [STATUS]. Mohon kesediaannya untuk segera mengembalikan dokumen dimaksud kepada Petugas Arsip/Warkah apabila sudah tidak digunakan. Atas perhatian dan kerja samanya, kami ucapkan terima kasih.';
+                localStorage.setItem('siapdok_wa_template', defaultTpl);
+            }
+            document.getElementById('wa-template-box').value = localStorage.getItem('siapdok_wa_template');
+            recalculateAndRender();
+        }
+    </script>
+
+    <script>
+        const PASURUAN_DATABASE = {
+            "Bangil": ["Kidul Dalem", "Pogar", "Gempeng", "Kolursari", "Kauman", "Raci", "Kersikan", "Dermo", "Bendomungal", "Manaruwi", "Kalirejo", "Kalianyar", "Tambakan", "Latek", "Masangan"],
+            "Beji": ["Gunung Gangsir", "Beji", "Cangkring Malang", "Kedungringin", "Wonokoyo", "Baujeng", "Gunung Sari", "Pagak", "Ngembe", "Glanggang", "Sidowayah", "Gajahbendo", "Kenep", "Kedungboto"],
+            "Gempol": ["Kejapanan", "Gempol", "Ngerong", "Kepulungan", "Karangrejo", "Legok", "Bulusari", "Winong", "Randupitu", "Sumbersuko", "Carat", "Jeruk Purut", "Watukosek", "Wonosunyo", "Wonosari"],
+            "Gondang Wetan": ["Karangsentul", "Bayeman", "Kalirejo", "Wonosari", "Gondang Wetan", "Gondangrejo", "Wonojati", "Tebas", "Tenggilisrejo", "Gayam", "Bajangan", "Brambang", "Ranggeh", "Pekangkungan", "Pateguhan", "Sekarputih", "Grogol", "Keboncandi", "Kersikan"],
+            "Grati": ["Kebonrejo", "Karanglo", "Rebalas", "Plososari", "Gratitunon", "Kalipang", "Trewung", "Kambinganrejo", "Karangkliwon", "Kedawungkulon", "Kedawungwetan", "Sumberagung", "Ranuklindungan", "Sumberdawesari", "Cukurgondang"],
+            "Kejayan": ["Tanggulangin", "Patebon", "Kejayan", "Ora-oropule", "Sumbersuko", "Kurung", "Ketangirejo", "Sumberbanteng", "Kedung pengaron", "Linggo", "Benerwojo", "Luwuk", "Wangkalwetan", "Klangrong", "Ambal-ambil", "Randugong", "Cobanjoyo", "Lorokan", "Klinter", "Tundosoro", "Kepuh", "Kademungan", "Wrati", "Pacarkeling", "Sladi"],
+            "Kraton": ["Asem Kandang", "Bendungan", "Duko", "Gerongan", "Hamparan", "Kalirejo", "Karanganyar", "Kraton", "Mulyorejo", "Ngabar", "Pukul", "Pulungan", "Rejosari", "Semare", "Sidogiri", "Tambakrejo"],
+            "Lekok": ["Alastlogo", "Balunganyar", "Branang", "Gejugjati", "Jatirejo", "Lekok", "Pasinan", "Rowogempol", "Semenduran", "Tambaklekok", "Wates"],
+            "Lumbang": ["Cukurguling", "Lumbang", "Welulang", "Panditan", "Banjarimbo", "Pancur", "Bulukandang", "Wonorejo", "Karangjati", "Watulumbung", "Karangasem", "Kronto"],
+            "Nguling": ["Dandang", "Gemasari", "Kapasan", "Kedawang", "Mlaten", "Nguling", "Penunggul", "Saba", "Sedarum", "Sudimulyo", "Wates", "Watestani"],
+            "Pandaan": ["Plintahan", "Durensewu", "Sebani", "Sumbergedang", "Tunggulwulung", "Kebonwaris", "Jogosari", "Kutorejo", "Pandaan", "Petungasri", "Tawangrejo", "Nogosari", "Kemirisewu", "Banjarsari", "Banjarkejen", "Sumberrejo", "Wedoro"],
+            "Pasrepan": ["Pasrepan", "Ngantungan", "Galih", "Pohgading", "Sibon", "Mangunrejo", "Petung", "Lemahbang", "Klakah", "Jogorepuh", "Rejosalam", "Sapulante", "Tambakrejo", "Ampelsari", "Pohgedang", "Tempuran", "Cengkrong"],
+            "Pohjentrek": ["Parasrejo", "Pajangan", "Pohjentrek", "Logowok", "Sungi Kulon", "Sungi Wetan", "Susukanrejo", "Tlogosari", "Warungdowo"],
+            "Prigen": ["Ledug", "Sukolelo", "Gambiran", "Prigen", "Pecalukan", "Lumbangrejo", "Jatiarjo", "Bulukandang", "Dayurejo", "Ketanireng", "Candiwates", "Watuagung", "Sekarjoho", "Sukoreno"],
+            "Purwodadi": ["Cowek", "Purwodadi", "Sentul", "Parerejo", "Semut", "Gajahrejo", "Capang", "Jatisari", "Lebakrejo", "Tambaksari", "Dawuhan Sengon", "Pucangsari", "Gerbo"],
+            "Purwosari": ["Sekarmojo", "Martopuro", "Tejowangi", "Sengonagung", "Bakalan", "Kertosari", "Pager", "Cendono", "Karangrejo", "Pucangsari", "Sumbersuko", "Sumberrejo", "Kayoman", "Sukodermo"],
+            "Puspo": ["Puspo", "Kemiri", "Jimbaran", "Kedawung", "Palangsari", "Janjangwulung", "Pusungmalang"],
+            "Rejoso": ["Arjosari", "Banyuanyar", "Jarangan", "Karangpandan", "Kawasrejo", "Kemiri", "Ketegan", "Mani`an", "Patuguran", "Rejoso Lor", "Rejoso Kidul", "Sambirejo", "Segoropuro", "Toyaning"],
+            "Rembang": ["Genengwaru", "Kalirejo", "Kanigoro", "Kedungbanteng", "Krengih", "Mojoparon", "Orobulu", "Oro-Oro Ombo Kulon", "Oro-Oro Ombo Wetan", "Pajaran", "Pandean", "Pejangkungan", "Rembang"],
+            "Sukorejo": ["Sukorejo", "Karangsono", "Lemahbang", "Glagahsari", "Sukorame", "Wonokerto", "Kalirejo", "Lecari", "Mojotengah", "Curahrejo", "Tanjungarum", "Kenduruan", "Candibinangun", "Ngadimulyo", "Sebandung", "Gunting", "Pakukerto", "Dukuhsari", "Suwoyuwo"],
+            "Tosari": ["Baledono", "Tosari", "Wonokitri", "Kandangan", "Podokoyo", "Mojorejo", "Ngadiwono", "Sedaeng", "Mororejo"],
+            "Tutur": ["Tutur", "Wonosari", "Kalipucang", "Tlogosari", "Blarang", "Gendro", "Kayukebek", "Sumberpitu", "Andonosari", "Ngembal", "Ngadirejo", "Pungging"],
+            "Winongan": ["Bandaran", "Gading", "Jeladri", "Karang Tengah", "Kandung", "Mendalan", "Penataan", "Prodo", "Sidepan", "Sumber Rejo", "Sumber Suko", "Winongan Kidul", "Winongan Lor"],
+            "Wonorejo": ["Wonorejo", "Karangmenggah", "Jatigunting", "Tamansari", "Karangjatianyar", "Karangasem", "Sambisirih", "Kendangdukuh", "Karangsono", "Wonosari", "Cobanblimbing", "Pakijangan", "Rebono", "Kluwut", "Lebaksari"]
+        };
+
+        window.DUMMY_SEED = [
+            {
+                nomorHak: "00025",
+                jenisDokumen: "SERTIPIKAT",
+                kecamatan: "Pandaan",
+                desa: "Jogosari",
+                peminjam: "Arif Hidayat",
+                waNumber: "081234567890",
+                tglPinjam: "2026-06-25",
+                tglKembali: "2026-07-02",
+                keperluan: "Balik Nama Pewaris Lahan",
+                statusManual: "DIPINJAM"
+            },
+            {
+                nomorHak: "00019",
+                jenisDokumen: "WARKAH",
+                kecamatan: "Purwosari",
+                desa: "Sekarmojo",
+                peminjam: "Kantor Notaris Indah",
+                waNumber: "085600001111",
+                tglPinjam: "2026-06-15",
+                tglKembali: "2026-06-22",
+                keperluan: "Pengecekan Keabsahan Hibah",
+                statusManual: "DIPINJAM"
+            },
+            {
+                nomorHak: "00001",
+                jenisDokumen: "BUKU TANAH",
+                kecamatan: "Gempol",
+                desa: "Legok",
+                peminjam: "fa",
+                waNumber: "082231479037",
+                tglPinjam: "2026-06-20",
+                tglKembali: "2026-06-29",
+                keperluan: "Pengecekan Berkas",
+                statusManual: "DIPINJAM"
+            }
+        ];
+
+        let activeTab = "peminjaman";
+        let activePillFilter = "Semua Tipe";
+
+        window.addEventListener('load', function() {
+            // Check client preferred theme
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = "ti ti-sun text-lg text-amber-400";
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = "ti ti-moon text-lg";
+            }
+
+            // Set standard date selectors to today and today+7
+            const today = new Date();
+            const formattedToday = today.toISOString().split('T')[0];
+            document.getElementById('form-tgl-pinjam').value = formattedToday;
+            document.getElementById('simulation-date').value = formattedToday;
+
+            const nextWeek = new Date();
+            nextWeek.setDate(today.getDate() + 7);
+            document.getElementById('form-tgl-kembali').value = nextWeek.toISOString().split('T')[0];
+
+            initKecamatanSelectors();
+        });
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = "ti ti-moon text-lg";
+                pushToast("Beralih ke Mode Terang", "info");
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = "ti ti-sun text-lg text-amber-400";
+                pushToast("Beralih ke Mode Gelap", "info");
+            }
+        }
+
+        function initKecamatanSelectors() {
+            const formKec = document.getElementById('form-kecamatan');
+            const filterKec = document.getElementById('filter-kecamatan');
+            const dbKec = document.getElementById('db-kecamatan-select');
+
+            formKec.innerHTML = '<option value="" disabled selected>Kecamatan</option>';
+            filterKec.innerHTML = '<option value="Semua Kecamatan">Semua Kecamatan</option>';
+            dbKec.innerHTML = '';
+
+            const sortedKec = Object.keys(PASURUAN_DATABASE).sort();
+
+            sortedKec.forEach(kec => {
+                const opt1 = document.createElement('option');
+                opt1.value = kec;
+                opt1.innerText = kec;
+                formKec.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = kec;
+                opt2.innerText = kec;
+                filterKec.appendChild(opt2);
+
+                const opt3 = document.createElement('option');
+                opt3.value = kec;
+                opt3.innerText = kec;
+                dbKec.appendChild(opt3);
+            });
+
+            populateDesaDropdown();
+            viewDbDesaList();
+        }
+
+        function populateDesaDropdown() {
+            const formKecVal = document.getElementById('form-kecamatan').value;
+            const formDesa = document.getElementById('form-desa');
+
+            formDesa.innerHTML = '<option value="" disabled selected>Pilih Desa</option>';
+
+            if (formKecVal && PASURUAN_DATABASE[formKecVal]) {
+                const sortedDesa = [...PASURUAN_DATABASE[formKecVal]].sort();
+                sortedDesa.forEach(desa => {
+                    const opt = document.createElement('option');
+                    opt.value = desa;
+                    opt.innerText = desa;
+                    formDesa.appendChild(opt);
+                });
+            }
+        }
+
+        function viewDbDesaList() {
+            const dbKecVal = document.getElementById('db-kecamatan-select').value;
+            const dbDesaContainer = document.getElementById('db-desa-list');
+            const dbDesaCount = document.getElementById('db-desa-count');
+
+            dbDesaContainer.innerHTML = '';
+            
+            if (dbKecVal && PASURUAN_DATABASE[dbKecVal]) {
+                const desaArr = [...PASURUAN_DATABASE[dbKecVal]].sort();
+                dbDesaCount.innerText = desaArr.length;
+                
+                desaArr.forEach(desa => {
+                    const div = document.createElement('div');
+                    div.className = 'p-2 bg-[var(--surface)] border border-[var(--border)] rounded-xl text-center flex items-center gap-1.5 hover:border-slate-400 transition';
+                    div.innerHTML = `<i class="ti ti-map-pin text-amber-500 text-xs shrink-0"></i> <span class="truncate">${desa}</span>`;
+                    dbDesaContainer.appendChild(div);
+                });
+            }
+        }
+
+        function autoGenerateNoHak() {
+            let maxNo = 0;
+            window.peminjamanList.forEach(item => {
+                const parsed = parseInt(item.nomorHak);
+                if (!isNaN(parsed) && parsed > maxNo) {
+                    maxNo = parsed;
+                }
+            });
+            const nextNo = String(maxNo + 1).padStart(5, '0');
+            document.getElementById('form-nomor-hak').value = nextNo;
+            pushToast("Nomor Hak baru tergenerasi otomatis!", "info");
+        }
+
+        function calculateStatus(item) {
+            if (item.statusManual === "KEMBALI") {
+                return "KEMBALI";
+            }
+
+            const simDateStr = document.getElementById('simulation-date').value;
+            const referenceDate = simDateStr ? new Date(simDateStr) : new Date();
+            referenceDate.setHours(0,0,0,0);
+
+            const targetDate = new Date(item.tglKembali);
+            targetDate.setHours(0,0,0,0);
+
+            const diffTime = targetDate - referenceDate;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays < 0) {
+                return "TERLAMBAT";
+            } else if (diffDays <= 3) {
+                return "AKAN JATUH TEMPO";
+            } else {
+                return "DIPINJAM";
+            }
+        }
+
+        function applyStatFilter(status) {
+            document.getElementById('filter-status').value = status;
+            switchTab('peminjaman');
+            recalculateAndRender();
+            pushToast(`Menampilkan status: ${status}`, "info");
+        }
+
+        function applyPillFilter(pill) {
+            activePillFilter = pill;
+            
+            document.querySelectorAll('.pill-btn').forEach(btn => {
+                btn.className = "pill-btn px-3 py-1 text-[11px] font-bold rounded-lg bg-[var(--bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-slate-400 transition";
+            });
+
+            event.target.className = "pill-btn px-3 py-1 text-[11px] font-extrabold rounded-lg bg-amber-500/15 text-amber-500 border border-amber-500/30 transition";
+
+            recalculateAndRender();
+        }
+
+        function recalculateAndRender() {
+            let total = window.peminjamanList.length;
+            let active = 0;
+            let warning = 0;
+            let late = 0;
+
+            window.peminjamanList.forEach(item => {
+                const stat = calculateStatus(item);
+                if (stat === "DIPINJAM") active++;
+                else if (stat === "AKAN JATUH TEMPO") warning++;
+                else if (stat === "TERLAMBAT") late++;
+            });
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-dipinjam').innerText = active;
+            document.getElementById('stat-warning').innerText = warning;
+            document.getElementById('stat-late').innerText = late;
+
+            if (activeTab === "peminjaman") {
+                renderPeminjamanList();
+            } else if (activeTab === "laporan") {
+                renderLaporanHotspots();
+            }
+        }
+
+        function switchTab(tabName) {
+            activeTab = tabName;
+            
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-[var(--text)]');
+                btn.classList.add('text-[var(--text-muted)]');
+            });
+
+            document.getElementById(`tab-pane-${tabName}`).classList.remove('hidden');
+            const targetBtn = document.getElementById(`tab-btn-${tabName}`);
+            targetBtn.classList.add('active', 'text-[var(--text)]');
+            targetBtn.classList.remove('text-[var(--text-muted)]');
+
+            recalculateAndRender();
+        }
+
+        function renderPeminjamanList() {
+            const container = document.getElementById('peminjaman-list-container');
+            container.innerHTML = '';
+
+            const searchVal = document.getElementById('filter-search').value.toLowerCase();
+            const filterKecVal = document.getElementById('filter-kecamatan').value;
+            const filterStatusVal = document.getElementById('filter-status').value;
+
+            const filteredList = window.peminjamanList.filter(item => {
+                const computedStatus = calculateStatus(item);
+                
+                const matchesSearch = item.nomorHak.toLowerCase().includes(searchVal) ||
+                                      item.peminjam.toLowerCase().includes(searchVal) ||
+                                      item.desa.toLowerCase().includes(searchVal) ||
+                                      item.keperluan.toLowerCase().includes(searchVal);
+
+                const matchesKec = (filterKecVal === "Semua Kecamatan") || (item.kecamatan === filterKecVal);
+                const matchesStatus = (filterStatusVal === "Semua Status") || (computedStatus === filterStatusVal);
+                const matchesPill = (activePillFilter === "Semua Tipe") || (item.jenisDokumen === activePillFilter);
+
+                return matchesSearch && matchesKec && matchesStatus && matchesPill;
+            });
+
+            if (filteredList.length === 0) {
+                container.innerHTML = `
+                    <div class="premium-card p-12 text-center text-[var(--text-light)]">
+                        <i class="ti ti-folders text-5xl block mb-3 text-slate-300"></i>
+                        <p class="font-bold text-xs uppercase tracking-wider">Tidak ada transaksi ditemukan</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredList.forEach(item => {
+                const actualIndex = window.peminjamanList.indexOf(item);
+                const calculated = calculateStatus(item);
+
+                let badgeColor = "bg-blue-500/10 text-blue-500 border-blue-500/20";
+                let badgeLabel = "Aktif Dipinjam";
+                
+                if (calculated === "AKAN JATUH TEMPO") {
+                    badgeColor = "bg-amber-500/10 text-amber-500 border-amber-500/20";
+                    badgeLabel = "Batas Tempo";
+                } else if (calculated === "TERLAMBAT") {
+                    badgeColor = "bg-rose-500/10 text-rose-500 border-rose-500/20 animate-pulse";
+                    badgeLabel = "Terlambat Kembali";
+                } else if (calculated === "KEMBALI") {
+                    badgeColor = "bg-emerald-500/10 text-emerald-500 border-emerald-500/20";
+                    badgeLabel = "Dikembalikan";
+                }
+
+                const itemCard = document.createElement('div');
+                itemCard.className = `premium-card p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4`;
+                
+                itemCard.innerHTML = `
+                    <div class="flex items-center gap-3.5 flex-1 min-w-0">
+                        <div class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-2xl flex flex-col items-center justify-center border border-[var(--border)] shrink-0 shadow-sm">
+                            <span class="text-[8px] font-black text-[var(--text-light)] uppercase tracking-wider">HAK</span>
+                            <span class="font-black font-mono text-xs text-[var(--text)]">${item.nomorHak}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-black text-[var(--text)] text-sm tracking-tight">${item.peminjam}</span>
+                                <span class="text-[9px] uppercase font-black px-2 py-0.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text-muted)]">${item.jenisDokumen}</span>
+                            </div>
+                            <div class="text-xs text-[var(--text-muted)] mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <span class="flex items-center gap-1 font-semibold">
+                                    <i class="ti ti-map-pin text-amber-500"></i>
+                                    <span>${item.desa}, Kec. ${item.kecamatan}</span>
+                                </span>
+                                <span class="flex items-center gap-1 font-mono text-[11px]">
+                                    <i class="ti ti-calendar-event text-slate-400"></i>
+                                    <span>${formatIndoDate(item.tglPinjam)} s/d ${formatIndoDate(item.tglKembali)}</span>
+                                </span>
+                            </div>
+                            <div class="text-[11px] font-medium text-[var(--text-light)] italic mt-1.5 flex items-center gap-1">
+                                <i class="ti ti-notes text-xs text-slate-400 shrink-0"></i>
+                                <span class="truncate">Keperluan: "${item.keperluan}"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 w-full md:w-auto shrink-0 justify-between md:justify-end border-t border-dashed border-[var(--border)] pt-3.5 md:pt-0 md:border-t-0">
+                        <span class="text-[9px] font-black uppercase tracking-wider border px-2.5 py-1 rounded-full ${badgeColor}">
+                            ${badgeLabel}
+                        </span>
+                        
+                        <div class="flex items-center gap-1.5 no-print">
+                            <button onclick="triggerWASend(${actualIndex})" title="Kirim Notifikasi WA" class="w-8 h-8 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white rounded-xl flex items-center justify-center transition">
+                                <i class="ti ti-brand-whatsapp text-lg"></i>
+                            </button>
+                            <button onclick="loadEditItem(${actualIndex})" title="Edit Transaksi" class="w-8 h-8 bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white rounded-xl flex items-center justify-center transition">
+                                <i class="ti ti-edit text-sm"></i>
+                            </button>
+                            <button onclick="toggleReturnStatus(${actualIndex})" title="Tandai Dikembalikan" class="w-8 h-8 bg-slate-500/10 text-[var(--text)] hover:bg-slate-500 hover:text-white rounded-xl flex items-center justify-center transition">
+                                <i class="ti ti-arrow-back-up text-sm"></i>
+                            </button>
+                            <button onclick="deleteItemPrompt(${actualIndex})" title="Hapus" class="w-8 h-8 bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white rounded-xl flex items-center justify-center transition">
+                                <i class="ti ti-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(itemCard);
+            });
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const idx = document.getElementById('edit-index').value;
+            const noHak = document.getElementById('form-nomor-hak').value.trim();
+            const jenis = document.getElementById('form-jenis').value;
+            const kec = document.getElementById('form-kecamatan').value;
+            const desa = document.getElementById('form-desa').value;
+            const peminjam = document.getElementById('form-peminjam').value.trim();
+            const wa = document.getElementById('form-wa').value.trim();
+            const pinjam = document.getElementById('form-tgl-pinjam').value;
+            const kembali = document.getElementById('form-tgl-kembali').value;
+            const keperluan = document.getElementById('form-keperluan').value.trim();
+
+            if (!noHak || !jenis || !kec || !desa || !peminjam || !wa || !pinjam || !kembali) {
+                pushToast("Mohon isi seluruh data formulir dengan lengkap!", "error");
+                return;
+            }
+
+            const item = {
+                nomorHak: noHak,
+                jenisDokumen: jenis,
+                kecamatan: kec,
+                desa: desa,
+                peminjam: peminjam,
+                waNumber: wa,
+                tglPinjam: pinjam,
+                tglKembali: kembali,
+                keperluan: keperluan,
+                statusManual: (idx !== "") ? window.peminjamanList[parseInt(idx)].statusManual : "DIPINJAM"
+            };
+
+            if (idx === "") {
+                if (window.peminjamanList.some(p => p.nomorHak === noHak)) {
+                    pushToast("Peringatan: Nomor Hak ini sudah terdaftar!", "warning");
+                }
+                window.peminjamanList.unshift(item);
+                pushToast("Peminjaman baru berhasil disimpan!", "success");
+            } else {
+                window.peminjamanList[parseInt(idx)] = item;
+                pushToast("Transaksi berhasil diperbarui!", "success");
+            }
+
+            commitDatabaseSync();
+            resetForm();
+            recalculateAndRender();
+        }
+
+        function loadEditItem(index) {
+            const item = window.peminjamanList[index];
+
+            document.getElementById('edit-index').value = index;
+            document.getElementById('form-nomor-hak').value = item.nomorHak;
+            document.getElementById('form-jenis').value = item.jenisDokumen;
+            
+            document.getElementById('form-kecamatan').value = item.kecamatan;
+            populateDesaDropdown();
+            document.getElementById('form-desa').value = item.desa;
+
+            document.getElementById('form-peminjam').value = item.peminjam;
+            document.getElementById('form-wa').value = item.waNumber;
+            document.getElementById('form-tgl-pinjam').value = item.tglPinjam;
+            document.getElementById('form-tgl-kembali').value = item.tglKembali;
+            document.getElementById('form-keperluan').value = item.keperluan;
+
+            document.getElementById('form-title-text').innerText = "Edit Transaksi #" + item.nomorHak;
+            document.getElementById('submit-btn-text').innerText = "Perbarui Transaksi";
+            
+            document.getElementById('loan-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('edit-index').value = "";
+            document.getElementById('form-nomor-hak').value = "";
+            document.getElementById('form-jenis').value = "";
+            document.getElementById('form-kecamatan').value = "";
+            document.getElementById('form-desa').innerHTML = '<option value="" disabled selected>Pilih Desa</option>';
+            document.getElementById('form-peminjam').value = "";
+            document.getElementById('form-wa').value = "";
+            document.getElementById('form-keperluan').value = "";
+            
+            document.getElementById('form-title-text').innerText = "Formulir Peminjaman Baru";
+            document.getElementById('submit-btn-text').innerText = "Simpan Transaksi";
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('form-tgl-pinjam').value = today;
+        }
+
+        function toggleReturnStatus(index) {
+            const current = window.peminjamanList[index].statusManual;
+            window.peminjamanList[index].statusManual = (current === "KEMBALI") ? "DIPINJAM" : "KEMBALI";
+
+            commitDatabaseSync();
+            recalculateAndRender();
+            pushToast(`Status Dokumen #${window.peminjamanList[index].nomorHak} diperbarui!`, "info");
+        }
+
+        function deleteItemPrompt(index) {
+            const item = window.peminjamanList[index];
+            showModal(
+                "Konfirmasi Hapus",
+                `Apakah Anda yakin ingin menghapus arsip peminjaman Dokumen #${item.nomorHak} atas nama ${item.peminjam}?`,
+                () => {
+                    window.peminjamanList.splice(index, 1);
+                    commitDatabaseSync();
+                    recalculateAndRender();
+                    pushToast("Peminjaman berhasil dihapus!", "success");
+                },
+                "ti ti-trash text-rose-500 bg-rose-500/10"
+            );
+        }
+
+        function renderLaporanHotspots() {
+            const jContainer = document.getElementById('report-by-jenis-container');
+            const kContainer = document.getElementById('report-by-kecamatan-container');
+
+            jContainer.innerHTML = '';
+            kContainer.innerHTML = '';
+
+            const distJenis = {};
+            const distKec = {};
+
+            window.peminjamanList.forEach(item => {
+                distJenis[item.jenisDokumen] = (distJenis[item.jenisDokumen] || 0) + 1;
+                distKec[item.kecamatan] = (distKec[item.kecamatan] || 0) + 1;
+            });
+
+            const totalCount = window.peminjamanList.length || 1;
+
+            Object.entries(distJenis).forEach(([key, val]) => {
+                const pct = Math.round((val / totalCount) * 100);
+                jContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-[var(--text)]">${key}</span>
+                            <span class="text-[var(--text-muted)]">${val} Dokumen (${pct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-indigo-600 dark:bg-indigo-400 h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            Object.entries(distKec).forEach(([key, val]) => {
+                const pct = Math.round((val / totalCount) * 100);
+                kContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-[var(--text)]">${key}</span>
+                            <span class="text-[var(--text-muted)]">${val} Dokumen (${pct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function triggerWASend(index) {
+            const item = window.peminjamanList[index];
+            let template = document.getElementById('wa-template-box').value;
+            
+            if (!template) return;
+
+            const computedStatus = calculateStatus(item);
+
+            // Replace all tags securely, including global fallback for [TGL_PINJAM]
+            let message = template
+                .replace(/\[PEMINJAM\]/g, item.peminjam)
+                .replace(/\[JENIS\]/g, item.jenisDokumen)
+                .replace(/\[NOHAK\]/g, item.nomorHak)
+                .replace(/\[DESA\]/g, item.desa)
+                .replace(/\[KECAMATAN\]/g, item.kecamatan)
+                .replace(/\[TGL_PINJAM\]/g, formatIndoDate(item.tglPinjam))
+                .replace(/\[TGL_KEMBALI\]/g, formatIndoDate(item.tglKembali))
+                .replace(/\[STATUS\]/g, computedStatus);
+
+            let sanitizedNumber = item.waNumber.replace(/[^0-9]/g, '');
+            if (sanitizedNumber.startsWith('0')) {
+                sanitizedNumber = '62' + sanitizedNumber.slice(1);
+            }
+
+            if (!sanitizedNumber) {
+                pushToast("Nomor WhatsApp tidak valid!", "error");
+                return;
+            }
+
+            const apiLink = `https://api.whatsapp.com/send?phone=${sanitizedNumber}&text=${encodeURIComponent(message)}`;
+            window.open(apiLink, '_blank');
+        }
+
+        function insertWaPlaceholder(tag) {
+            const box = document.getElementById('wa-template-box');
+            box.value += tag;
+        }
+
+        function saveWATemplate() {
+            commitDatabaseSync();
+            pushToast("Template WhatsApp berhasil disimpan!", "success");
+        }
+
+        function clearDatabase() {
+            showModal(
+                "MEMBERSIHKAN DATABASE",
+                "Tindakan ini akan menghapus semua catatan peminjaman dokumen secara permanen. Anda yakin?",
+                () => {
+                    window.peminjamanList = [];
+                    commitDatabaseSync();
+                    recalculateAndRender();
+                    pushToast("Database dibersihkan!", "success");
+                },
+                "ti ti-alert-triangle text-rose-500 bg-rose-500/10"
+            );
+        }
+
+        function populateDummyData() {
+            window.peminjamanList = [...window.DUMMY_SEED];
+            commitDatabaseSync();
+            recalculateAndRender();
+            pushToast("Data demo ATR/BPN berhasil dimuat!", "success");
+        }
+
+        function exportCSV() {
+            let csv = 'Nomor Hak,Jenis Dokumen,Kecamatan,Desa,Peminjam,No WhatsApp,Tgl Pinjam,Tgl Kembali,Status\n';
+            window.peminjamanList.forEach(item => {
+                const stat = calculateStatus(item);
+                csv += `"${item.nomorHak}","${item.jenisDokumen}","${item.kecamatan}","${item.desa}","${item.peminjam}","${item.waNumber}","${item.tglPinjam}","${item.tglKembali}","${stat}"\n`;
+            });
+
+            const link = document.createElement('a');
+            link.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv));
+            link.setAttribute('download', `SIAP_DOK_Backup_${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            pushToast("Excel CSV Berhasil Diekspor!", "success");
+        }
+
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(window.peminjamanList, null, 2)], {type : 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `SIAP_DOK_Backup_${Date.now()}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            pushToast("Berkas Cadangan JSON Berhasil Diekspor!", "success");
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed)) {
+                        window.peminjamanList = parsed;
+                        commitDatabaseSync();
+                        recalculateAndRender();
+                        pushToast("Database Berhasil Dipulihkan!", "success");
+                    } else {
+                        pushToast("Format JSON cadangan salah!", "error");
+                    }
+                } catch (err) {
+                    pushToast("Gagal membaca berkas JSON!", "error");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function showModal(title, description, onConfirm, iconClasses = "ti ti-help-circle") {
+            const modal = document.getElementById('modal-container');
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = description;
+            
+            const iconNode = document.getElementById('modal-header-icon');
+            iconNode.innerHTML = `<i class="${iconClasses}"></i>`;
+
+            const actions = document.getElementById('modal-actions');
+            actions.innerHTML = '';
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.className = "px-4 py-2 bg-slate-100 dark:bg-slate-800 text-[var(--text)] text-xs font-bold rounded-xl transition";
+            cancelBtn.innerText = "BATAL";
+            cancelBtn.onclick = () => modal.classList.add('hidden');
+
+            const confirmBtn = document.createElement('button');
+            confirmBtn.className = "px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition";
+            confirmBtn.innerText = "YA, LANJUTKAN";
+            confirmBtn.onclick = () => {
+                modal.classList.add('hidden');
+                if (onConfirm) onConfirm();
+            };
+
+            actions.appendChild(cancelBtn);
+            actions.appendChild(confirmBtn);
+
+            modal.classList.remove('hidden');
+        }
+
+        function pushToast(message, type = "info") {
+            const wrapper = document.getElementById('toast-wrapper');
+            const toast = document.createElement('div');
+            toast.className = "p-3.5 px-4 rounded-xl text-xs font-bold text-white shadow-xl flex items-center gap-2.5 transition duration-300 transform translate-y-3 opacity-0 pointer-events-auto shrink-0";
+            
+            let bgClass = "bg-slate-900 dark:bg-slate-100 dark:text-slate-900 border border-slate-700/25";
+            let icon = '<i class="ti ti-info-circle text-lg"></i>';
+
+            if (type === "success") {
+                bgClass = "bg-emerald-600";
+                icon = '<i class="ti ti-circle-check text-lg"></i>';
+            } else if (type === "error") {
+                bgClass = "bg-rose-600";
+                icon = '<i class="ti ti-alert-octagon text-lg"></i>';
+            } else if (type === "warning") {
+                bgClass = "bg-amber-500";
+                icon = '<i class="ti ti-alert-triangle text-lg"></i>';
+            }
+
+            toast.innerHTML = `${icon} <span>${message}</span>`;
+            toast.className += ` ${bgClass}`;
+
+            wrapper.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-3', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-3', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function formatIndoDate(dateStr) {
+            if (!dateStr) return "-";
+            const s = dateStr.split('-');
+            if (s.length !== 3) return dateStr;
+            return `${s[2]}/${s[1]}/${s[0]}`;
+        }
+    </script>
+</body>
+</html>
